@@ -18,6 +18,7 @@ const SET_LIGHT_BUTTON = document.getElementById("set-light-button");
 const SET_DARK_BUTTON = document.getElementById("set-dark-button");
 const SET_BLUD_BUTTON = document.getElementById("set-blud-button");
 const SET_BREVIPARTYON_BUTTON = document.getElementById("set-brevipartyon-button");
+const SET_FOLLICUPARTYON_BUTTON = document.getElementById("set-follicupartyon-button");
 const COLORSCHEME_TITLES = document.querySelectorAll(".colorscheme-titles");
 const COLORSCHEME_TO_MAIN_MENU_BUTTON = document.getElementById("colorscheme-to-main-menu-button");
 const TRICOLOR_TITLE = document.getElementById("tricolor-title");
@@ -26,6 +27,7 @@ const LIGHT_TITLE = document.getElementById("light-title");
 const DARK_TITLE = document.getElementById("dark-title");
 const BLUD_TITLE = document.getElementById("blud-title");
 const BREVIPARTYON_TITLE = document.getElementById("brevipartyon-title");
+const FOLLICUPARTYON_TITLE = document.getElementById("follicupartyon-title");
 // in changelog menu:
 const CHANGELOG = document.getElementById("changelog");
 const UPDATELOG_TEXT = document.getElementById("updatelog-text");
@@ -64,6 +66,7 @@ SET_LIGHT_BUTTON.addEventListener("click", () => setColorScheme("light"));
 SET_DARK_BUTTON.addEventListener("click", () => setColorScheme("dark"));
 SET_BLUD_BUTTON.addEventListener("click", () => setColorScheme("blud"));
 SET_BREVIPARTYON_BUTTON.addEventListener("click", () => setColorScheme("brevipartyon"));
+SET_FOLLICUPARTYON_BUTTON.addEventListener("click", () => setColorScheme("follicupartyon"));
 SUBMIT_BUTTON.addEventListener("click", submitAnswer);
 function startGame() {
     MAIN_MENU.style.display = "none";
@@ -288,6 +291,35 @@ function setColorScheme(colorScheme) {
         SCORE.style.color = "black";
         PERCENT.style.color = "black";
     }
+    else if (colorScheme == "follicupartyon") {
+        MAIN_MENU.style.backgroundColor = "white";
+        MAIN_MENU_TITLE.style.color = "black";
+        MAIN_MENU_SUBTITLE.style.color = "black";
+        COLORSCHEME_SETTINGS.style.backgroundColor = "white";
+        CHANGELOG.style.backgroundColor = "white";
+        START_BUTTON.style.backgroundColor = "gold";
+        COLORSCHEME_BUTTON.style.backgroundColor = "goldenrod";
+        CHANGELOG_BUTTON.style.backgroundColor = "limegreen";
+        SET_TRIUMVIRATE_BUTTON.disabled = true;
+        TRICOLOR_TITLE.style.color = "black";
+        TRIUMVIRATE_TITLE.style.color = "black";
+        LIGHT_TITLE.style.color = "black";
+        DARK_TITLE.style.color = "black";
+        BLUD_TITLE.style.color = "black";
+        BREVIPARTYON_TITLE.style.color = "black";
+        HEADER.style.backgroundColor = "gold";
+        QUESTION_TEXT.style.color = "black";
+        COPYRIGHT.style.color = "black";
+        MAIN.style.backgroundColor = "goldenrod";
+        FOOTER.style.backgroundColor = "limegreen";
+        FOOT_TITLE.style.color = "black";
+        END_RESULTS.style.backgroundColor = "white";
+        END_TITLE.style.color = "black";
+        END_SUBTITLE.style.color = "black";
+        END_LETITLE.style.color = "black";
+        SCORE.style.color = "black";
+        PERCENT.style.color = "black";
+    }
     else {
         console.log("ERROR: String argument in setColorScheme(string) method not valid.");
     }
@@ -403,12 +435,41 @@ const KOSTELNI = new Question("Co je tohle za náměstí?", "images/kostelni.png
     "kostelní", "kostelni"
 ]);
 TO_BE_ITERATED.push(KOSTELNI);
+// 23.11.2026 baby
+// I
+// V
+const OSTRAVA_JIH = new Question("Co je tohle za NÁMĚSTÍ?", "images/ostrava_jih.png", [
+    "ostrava jih", "ostrava-jih"
+]);
+TO_BE_ITERATED.push(OSTRAVA_JIH);
 const maxScore = TO_BE_ITERATED.length;
 console.log(TO_BE_ITERATED);
 console.log("Max score constant: " + maxScore);
 const ITERATED = [];
 //***********************************************************/
 const BUNCH_OF_DASHES = "-------------------------------------------------------------------------------------------------------";
+const VERSION_1_6 = `
+Verze 1.6 "Follicupartyon" - neděle 29.11.2026
+    - vývoj započal 23.11.2026
+    
+    - VÝROČÍ JEDEN MĚSÍC!
+
+    - Novinky:
+        - Nové barevné schéma 'Folikupartyon':
+            - sourozenec Brevipartyonu
+            - taktéž založeno na Partyonu z 2.1.2026
+            - CSS barvy:
+                1. gold
+                2. goldenrod
+                3. limegreen
+        - "1 MĚSÍC!" heading v main menu a první animace!
+        - Konečně jsem přidal náměstí Ostrava-Jih!
+    
+    - Github:
+        - Přidal su topiky:
+            - quiz, quiz-app, quiz-application, quiz-game, quizapp, orlova, ostrava, petrvald, rychvald, town-square
+
+`;
 const VERSION_1_5 = BUNCH_OF_DASHES + `
 
 Verze 1.5 "Brevipartyon" - sobota 21.11.2026
@@ -471,7 +532,7 @@ Verze 1.0 "Release" - čtvrtek 29.10.2026
         - trikolóra, triumvirát, světelno, temno
 
 ` + BUNCH_OF_DASHES;
-const LOG = VERSION_1_5 + VERSION_1_4 + VERSION_1_3 +
+const LOG = VERSION_1_6 + VERSION_1_5 + VERSION_1_4 + VERSION_1_3 +
     VERSION_1_2 + VERSION_1_1 + VERSION_1_0;
 UPDATELOG_TEXT.textContent = LOG;
 preloadImages();
